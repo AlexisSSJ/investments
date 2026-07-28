@@ -1,65 +1,67 @@
-import Image from "next/image";
+const bentoCards = [
+  {
+    span: "md:col-span-2",
+    title: "Registro Espresso",
+    body: "Un drawer minimalista. Teclado numérico al frente. Gasto registrado en menos de 5 segundos.",
+    accent: "bg-coffee text-cream",
+  },
+  {
+    span: "md:col-span-1",
+    title: "Pareja en sync",
+    body: "Supabase Realtime actualiza el progreso al instante.",
+    accent: "bg-sage text-coffee",
+  },
+  {
+    span: "md:col-span-1",
+    title: "Cuentas",
+    body: "Carrusel horizontal de balances individuales y colectivos.",
+    accent: "bg-cream-deep text-coffee",
+  },
+  {
+    span: "md:col-span-2",
+    title: "Espacios compartidos o privados",
+    body: "El mismo modelo híbrido que el espresso: transparente, pero con tu propio shot.",
+    accent: "bg-amber/30 text-coffee",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-10 px-6 py-12 md:py-20">
+      <header className="flex flex-col gap-4">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-coffee-muted">
+          Espresso · finanzas con calma
+        </p>
+        <h1 className="font-display text-5xl leading-[1.05] tracking-tight md:text-6xl">
+          Lleva el control de tu dinero
+          <br />
+          <span className="italic text-sage-deep">sin perder el calor.</span>
+        </h1>
+        <p className="max-w-xl text-base leading-relaxed text-coffee-soft">
+          Un registro de gastos para parejas. Bento grid, fondo crema, acentos
+          salvia. Realtime para que ambos vean el mismo café.
+        </p>
+      </header>
+
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {bentoCards.map((card) => (
+          <article
+            key={card.title}
+            className={`${card.span} rounded-3xl p-6 shadow-[0_1px_0_rgba(44,27,24,0.04)] ring-1 ring-coffee/5 ${card.accent}`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <h2 className="font-display text-2xl tracking-tight">
+              {card.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed opacity-90">{card.body}</p>
+          </article>
+        ))}
+      </section>
+
+      <footer className="mt-auto font-mono text-xs text-coffee-muted">
+        <span>palette: cream · coffee · sage</span>
+        <span className="mx-3 opacity-40">/</span>
+        <span>layout: bento · rounded-3xl</span>
+      </footer>
+    </main>
   );
 }
