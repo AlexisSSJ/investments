@@ -1,5 +1,6 @@
 import { createServerClient } from '@/lib/supabase/server'
 import { BentoDashboard } from './_components/BentoDashboard'
+import { RealtimeSync } from './_components/RealtimeSync'
 
 export default async function SpaceDashboard({
   params,
@@ -23,9 +24,12 @@ export default async function SpaceDashboard({
   ])
 
   return (
-    <BentoDashboard
-      accounts={accounts ?? []}
-      transactions={tx ?? []}
-    />
+    <>
+      <RealtimeSync
+        spaceId={spaceId}
+        accountIds={(accounts ?? []).map((a) => a.id)}
+      />
+      <BentoDashboard accounts={accounts ?? []} transactions={tx ?? []} />
+    </>
   )
 }
