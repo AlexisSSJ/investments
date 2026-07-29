@@ -1,5 +1,5 @@
 import 'server-only'
-import { createServerClient as createSSRClient } from '@supabase/ssr'
+import { createServerClient as createSSRClient, type CookieOptions } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { getEnv } from '@/lib/env'
 
@@ -12,7 +12,7 @@ export async function createServerClient() {
       getAll() {
         return cookieStore.getAll()
       },
-      setAll(cookiesToSet: { name: string; value: string; options: { path?: string } }[]) {
+      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => {
             cookieStore.set(name, value, options)
