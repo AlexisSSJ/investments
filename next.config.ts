@@ -7,8 +7,10 @@ const nextConfig: NextConfig = {
   // without this allow-list, Next.js rejects the action as a possible
   // CSRF. Safe to keep in dev and in Railway deployments behind a custom
   // domain — narrow the list to your real domain in production.
-  serverActions: {
-    allowedOrigins: ["*.app.github.dev", "localhost:3000"],
+  experimental: {
+    serverActions: {
+      allowedOrigins: ["*.app.github.dev", "localhost:3000"],
+    },
   },
 };
 
