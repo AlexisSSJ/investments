@@ -6,6 +6,8 @@ import { Button } from '@/ui/Button'
 import { Input } from '@/ui/Input'
 import { Field } from '@/ui/Field'
 
+export const dynamic = 'force-dynamic'
+
 async function handleCreateSpace(formData: FormData) {
   'use server'
   await createSpaceAction(formData)
