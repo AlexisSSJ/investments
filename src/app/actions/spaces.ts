@@ -31,7 +31,7 @@ export async function createSpaceAction(formData: FormData) {
   redirect(`/${space.id}`)
 }
 
-export async function ensureDefaultAccount(spaceId: string, userId: string) {
+export async function ensureDefaultAccount(spaceId: string, _userId: string) {
   const supabase = await createServerClient()
   // Idempotent: only create if no account with this name+space exists.
   const { data: existing } = await supabase
