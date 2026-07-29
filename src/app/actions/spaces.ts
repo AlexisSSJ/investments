@@ -30,3 +30,22 @@ export async function createSpaceAction(formData: FormData) {
 
   redirect(`/${space.id}`)
 }
+
+export async function ensureDefaultAccount(spaceId: string, userId: string) {
+  const supabase = await createServerClient()
+  // Idempotent: only create if no account with this name+space exists.
+  const { data: existing } = await supabase
+    .from('accounts')
+    .select('id')
+    .eq('space_id', spaceId)
+    .eq('name', 'Efectivo')
+    .maybeSingle()
+  if (existing) return existing.id
+  const { data, error } = await supabase
+    .from('accounts')
+    .insert({ space_id: spaceId, name: 'Efectivo', balance: 0, currency: 'MXN' })
+    .select('id')
+    .single()
+  if (error) throw error
+  return data.id
+}
